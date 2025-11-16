@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Motors - 3D Car Production</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">VELOCITY MOTORS</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <div class="loading-text">Initializing 3D Showroom...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-logo">VELOCITY MOTORS</div>
+        <div class="nav-links">
+            <a href="#showroom" class="nav-link active">Showroom</a>
+            <a href="#technology" class="nav-link">Technology</a>
+            <a href="#manufacturing" class="nav-link">Manufacturing</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-stats">
+            <div class="stat-item">
+                <span class="stat-value" id="cars-produced">0</span>
+                <span class="stat-label">Cars Produced</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Showroom -->
+    <section id="showroom" class="hero-section">
+        <div id="canvas-container">
+            <canvas id="three-canvas"></canvas>
+        </div>
+        
+        <!-- Overlay UI -->
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">THE FUTURE</span>
+                    <span class="title-line">OF MOBILITY</span>
+                </h1>
+                <p class="hero-subtitle">Experience the next generation of electric performance</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="explode-btn">
+                        <span class="btn-text">Explore Assembly</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                    <button class="btn btn-secondary" id="blueprint-btn">
+                        <span class="btn-text">View Blueprints</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Car Info Panel -->
+        <div class="info-panel" id="car-info-panel">
+            <div class="panel-header">
+                <h3 id="car-name">Velocity X-1</h3>
+                <button class="panel-close" id="close-panel">×</button>
+            </div>
+            <div class="panel-content">
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Power</div>
+                        <div class="spec-value" id="spec-power">750 HP</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">0-60 mph</div>
+                        <div class="spec-value" id="spec-acceleration">2.8s</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Top Speed</div>
+                        <div class="spec-value" id="spec-speed">210 mph</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Range</div>
+                        <div class="spec-value" id="spec-range">400 mi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Info -->
+        <div class="controls-info">
+            <div class="control-item">
+                <span class="control-icon">🖱️</span>
+                <span class="control-text">Drag to Rotate</span>
+            </div>
+            <div class="control-item">
+                <span class="control-icon">🔍</span>
+                <span class="control-text">Scroll to Zoom</span>
+            </div>
+            <div class="control-item">
+                <span class="control-icon">👆</span>
+                <span class="control-text">Click Parts for Info</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="tech-section">
+        <div class="section-container">
+            <h2 class="section-title">CUTTING-EDGE TECHNOLOGY</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">⚡</div>
+                    <h3 class="tech-title">Dual Motor System</h3>
+                    <p class="tech-description">Advanced all-wheel drive with instant torque delivery</p>
+                    <div class="tech-stats">
+                        <div class="tech-stat">750 HP</div>
+                        <div class="tech-stat">2.8s 0-60</div>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🔋</div>
+                    <h3 class="tech-title">Next-Gen Battery</h3>
+                    <p class="tech-description">High-density lithium-ion with ultra-fast charging</p>
+                    <div class="tech-stats">
+                        <div class="tech-stat">100 kWh</div>
+                        <div class="tech-stat">400 mi Range</div>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🧠</div>
+                    <h3 class="tech-title">AI Autopilot</h3>
+                    <p class="tech-description">Full self-driving with neural network processing</p>
+                    <div class="tech-stats">
+                        <div class="tech-stat">360° Vision</div>
+                        <div class="tech-stat">Level 4</div>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">💎</div>
+                    <h3 class="tech-title">Carbon Fiber Body</h3>
+                    <p class="tech-description">Lightweight aerospace-grade materials</p>
+                    <div class="tech-stats">
+                        <div class="tech-stat">-40% Weight</div>
+                        <div class="tech-stat">+60% Strength</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing Section -->
+    <section id="manufacturing" class="manufacturing-section">
+        <div class="section-container">
+            <h2 class="section-title">ADVANCED MANUFACTURING</h2>
+            <div class="manufacturing-content">
+                <div class="manufacturing-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-robots">107</div>
+                        <div class="stat-description">Active Robots</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-efficiency">98.5%</div>
+                        <div class="stat-description">Efficiency Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-quality">99.2%</div>
+                        <div class="stat-description">Quality Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-production">125K+</div>
+                        <div class="stat-description">Total Production</div>
+                    </div>
+                </div>
+                <div class="manufacturing-stages">
+                    <h3 class="stages-title">Production Pipeline</h3>
+                    <div class="stages-list" id="stages-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>VELOCITY MOTORS</h4>
+                <p>Redefining the future of electric performance vehicles</p>
+            </div>
+            <div class="footer-section">
+                <h4>CONTACT</h4>
+                <p>info@velocitymotors.com</p>
+                <p>+1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>FOLLOW US</h4>
+                <p>Twitter | Instagram | LinkedIn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Velocity Motors. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
